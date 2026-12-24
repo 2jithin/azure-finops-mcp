@@ -1,0 +1,13 @@
+row_id,period,service,resource_group,cost,currency
+r001,2026-03,Azure OpenAI,rg-mycompany-ai-inference,25.00,USD
+r002,2026-03,Azure OpenAI,rg-mycompany-ai-batch,15.00,USD
+r003,2026-03,Azure Kubernetes Service,rg-mycompany-platform,30.00,USD
+r004,2026-03,Azure AI Search,rg-mycompany-ai-inference,12.00,USD
+r005,2026-03,Storage,rg-mycompany-data,10.00,USD
+r006,2026-03,Log Analytics,rg-mycompany-platform,8.00,USD
+r101,2026-04,Azure OpenAI,rg-mycompany-ai-inference,55.00,USD
+r102,2026-04,Azure OpenAI,rg-mycompany-ai-batch,25.00,USD
+r103,2026-04,Azure Kubernetes Service,rg-mycompany-platform,31.00,USD
+r104,2026-04,Azure AI Search,rg-mycompany-ai-inference,12.50,USD
+r105,2026-04,Storage,rg-mycompany-data,10.50,USD
+r106,2026-04,Log Analytics,rg-mycompany-platform,11.00,USD

@@ -1,0 +1,29 @@
+azure-finops-mcp over stdio
+
+tools/list
+  compare_spend     read-only=True
+  top_cost_drivers  read-only=True
+
+compare_spend 2026-03 -> 2026-04
+  2026-03   100.00 USD  rows r001 r002 r003 r004 r005 r006
+  2026-04   145.00 USD  rows r101 r102 r103 r104 r105 r106
+  change    +45.00 USD  (+45.0%)
+
+top_cost_drivers group_by=service limit=3
+     group                       before   after   change  change%   share  evidence rows
+  1. Azure OpenAI                 40.00   80.00   +40.00  +100.0%   88.9%  r001 r002 -> r101 r102
+  2. Log Analytics                 8.00   11.00    +3.00   +37.5%    6.7%  r006 -> r106
+  3. Azure Kubernetes Service     30.00   31.00    +1.00    +3.3%    2.2%  r003 -> r103
+  others +1.00
+  drivers + others == total change (+45.00): True
+
+top_cost_drivers group_by=resource_group limit=2
+     group                       before   after   change  change%   share  evidence rows
+  1. rg-mycompany-ai-inference    37.00   67.50   +30.50   +82.4%   67.8%  r001 r004 -> r101 r104
+  2. rg-mycompany-ai-batch        15.00   25.00   +10.00   +66.7%   22.2%  r002 -> r102
+  others +4.50
+  drivers + others == total change (+45.00): True
+
+compare_spend 2026-03 -> 2026-05 (a period that has no rows)
+  is_error=True
+  Error executing tool compare_spend: no ledger rows for period '2026-05'; available periods: 2026-03, 2026-04
